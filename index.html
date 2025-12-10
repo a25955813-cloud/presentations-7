@@ -1,0 +1,2414 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>مستقبل المياه - العرض التفاعلي المتطور</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary: #0066cc;
+            --primary-dark: #004d99;
+            --primary-light: #4dabf7;
+            --secondary: #00bcd4;
+            --secondary-light: #80deea;
+            --secondary-dark: #0097a7;
+            --accent: #ff5722;
+            --accent-light: #ff8a65;
+            --accent-dark: #d84315;
+            --danger: #e53935;
+            --success: #4caf50;
+            --warning: #ff9800;
+            --dark: #0a1a2a;
+            --darker: #06121e;
+            --light: #e8f4fd;
+            --glass: rgba(255, 255, 255, 0.12);
+            --glass-dark: rgba(10, 26, 42, 0.9);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Cairo', 'Segoe UI', 'Tahoma', sans-serif;
+            background: linear-gradient(145deg, #00111c 0%, #002b4d 50%, #003d6b 100%);
+            color: white;
+            min-height: 100vh;
+            overflow-x: hidden;
+            background-attachment: fixed;
+        }
+
+        /* Animated Ocean Background */
+        .ocean-bg {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+            overflow: hidden;
+        }
+
+        .ocean-layer {
+            position: absolute;
+            width: 300%;
+            height: 100%;
+            background: linear-gradient(90deg, 
+                transparent 0%,
+                rgba(0, 188, 212, 0.05) 25%,
+                rgba(0, 102, 204, 0.1) 50%,
+                rgba(0, 188, 212, 0.05) 75%,
+                transparent 100%);
+            animation: oceanFlow 20s linear infinite;
+            opacity: 0.3;
+        }
+
+        .ocean-layer:nth-child(2) {
+            animation: oceanFlow 15s linear infinite reverse;
+            opacity: 0.2;
+            top: 30%;
+            height: 40%;
+        }
+
+        .ocean-layer:nth-child(3) {
+            animation: oceanFlow 25s linear infinite;
+            opacity: 0.15;
+            top: 60%;
+            height: 30%;
+        }
+
+        @keyframes oceanFlow {
+            0% { transform: translateX(0); }
+            100% { transform: translateX(-33.33%); }
+        }
+
+        /* Floating Particles */
+        .particles {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .particle {
+            position: absolute;
+            border-radius: 50%;
+            background: radial-gradient(circle, var(--secondary-light), transparent 70%);
+            animation: particleFloat linear infinite;
+            opacity: 0.3;
+        }
+
+        @keyframes particleFloat {
+            0% {
+                transform: translateY(100vh) rotate(0deg);
+                opacity: 0;
+            }
+            10% {
+                opacity: 0.4;
+            }
+            90% {
+                opacity: 0.4;
+            }
+            100% {
+                transform: translateY(-100px) rotate(360deg);
+                opacity: 0;
+            }
+        }
+
+        /* Enhanced Floating Navigation */
+        .floating-nav {
+            position: fixed;
+            right: 30px;
+            top: 50%;
+            transform: translateY(-50%);
+            z-index: 100;
+            display: flex;
+            flex-direction: column;
+            gap: 18px;
+            background: linear-gradient(135deg, 
+                rgba(10, 26, 42, 0.85),
+                rgba(0, 43, 77, 0.85));
+            backdrop-filter: blur(20px);
+            padding: 25px 18px;
+            border-radius: 28px;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.5),
+                inset 0 1px 1px rgba(255, 255, 255, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.2);
+            animation: navFloat 6s ease-in-out infinite;
+        }
+
+        @keyframes navFloat {
+            0%, 100% { transform: translateY(-50%) translateX(0) rotate(0deg); }
+            33% { transform: translateY(-50%) translateX(-8px) rotate(-1deg); }
+            66% { transform: translateY(-50%) translateX(8px) rotate(1deg); }
+        }
+
+        .nav-item {
+            width: 55px;
+            height: 55px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            font-size: 22px;
+            color: white;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.15),
+                rgba(255, 255, 255, 0.05));
+            border: 2px solid transparent;
+            overflow: hidden;
+        }
+
+        .nav-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                var(--secondary),
+                var(--primary));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .nav-item:hover {
+            transform: scale(1.25);
+            color: white;
+            border-color: var(--secondary-light);
+            box-shadow: 
+                0 0 30px var(--secondary),
+                0 0 60px rgba(0, 188, 212, 0.4);
+        }
+
+        .nav-item:hover::before {
+            opacity: 1;
+        }
+
+        .nav-item.active {
+            background: linear-gradient(135deg, 
+                var(--secondary),
+                var(--primary));
+            transform: scale(1.3);
+            border-color: white;
+            box-shadow: 
+                0 0 40px var(--secondary),
+                0 0 80px rgba(0, 188, 212, 0.5),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+            animation: activePulse 2s infinite;
+        }
+
+        @keyframes activePulse {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 40px var(--secondary),
+                    0 0 80px rgba(0, 188, 212, 0.5),
+                    inset 0 0 20px rgba(255, 255, 255, 0.2);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 60px var(--secondary),
+                    0 0 120px rgba(0, 188, 212, 0.7),
+                    inset 0 0 30px rgba(255, 255, 255, 0.3);
+            }
+        }
+
+        .nav-tooltip {
+            position: absolute;
+            right: 75px;
+            background: linear-gradient(135deg, var(--dark), var(--darker));
+            color: white;
+            padding: 12px 24px;
+            border-radius: 15px;
+            font-size: 15px;
+            font-weight: 600;
+            white-space: nowrap;
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            pointer-events: none;
+            backdrop-filter: blur(15px);
+            border: 1px solid rgba(255, 255, 255, 0.15);
+            box-shadow: 0 10px 30px rgba(0, 0, 0, 0.4);
+            transform: translateX(-20px) scale(0.9);
+            z-index: 101;
+        }
+
+        .nav-tooltip::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 100%;
+            transform: translateY(-50%);
+            border-width: 10px;
+            border-style: solid;
+            border-color: transparent transparent transparent var(--dark);
+        }
+
+        .nav-item:hover .nav-tooltip {
+            opacity: 1;
+            visibility: visible;
+            transform: translateX(0) scale(1);
+        }
+
+        /* Main Container */
+        .main-container {
+            display: flex;
+            width: 100%;
+            height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Enhanced Sidebar */
+        .sidebar {
+            width: 95px;
+            background: linear-gradient(180deg, 
+                rgba(10, 26, 42, 0.9),
+                rgba(0, 43, 77, 0.9));
+            backdrop-filter: blur(20px);
+            padding: 40px 25px;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 38px;
+            border-right: 1px solid rgba(255, 255, 255, 0.15);
+            z-index: 10;
+            box-shadow: 
+                8px 0 40px rgba(0, 0, 0, 0.4),
+                inset 1px 0 0 rgba(255, 255, 255, 0.05);
+        }
+
+        .sidebar-icon {
+            width: 65px;
+            height: 65px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.18),
+                rgba(255, 255, 255, 0.06));
+            border-radius: 20px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 28px;
+            color: white;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            border: 2px solid transparent;
+            overflow: hidden;
+        }
+
+        .sidebar-icon::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                var(--secondary),
+                var(--primary));
+            opacity: 0;
+            transition: opacity 0.4s ease;
+            z-index: -1;
+        }
+
+        .sidebar-icon:hover {
+            transform: translateX(-12px) scale(1.18);
+            color: white;
+            border-color: var(--secondary-light);
+            box-shadow: 
+                0 15px 35px rgba(0, 188, 212, 0.4),
+                0 0 40px rgba(0, 188, 212, 0.3);
+        }
+
+        .sidebar-icon:hover::before {
+            opacity: 1;
+        }
+
+        .sidebar-icon.active {
+            background: linear-gradient(135deg, 
+                var(--secondary),
+                var(--primary));
+            transform: translateX(-12px);
+            border-color: white;
+            box-shadow: 
+                0 15px 35px rgba(0, 188, 212, 0.5),
+                0 0 50px rgba(0, 188, 212, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.2);
+        }
+
+        /* Content Area */
+        .content-area {
+            flex: 1;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Slides Container */
+        .slides-container {
+            position: relative;
+            width: 100%;
+            height: 100%;
+        }
+
+        /* Enhanced Slides */
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            padding: 60px;
+            display: none;
+            opacity: 0;
+            transform: translateX(200px);
+            transition: all 0.9s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+        }
+
+        .slide.active {
+            display: flex;
+            flex-direction: column;
+            opacity: 1;
+            transform: translateX(0);
+        }
+
+        .slide-header {
+            text-align: center;
+            margin-bottom: 60px;
+            position: relative;
+            z-index: 3;
+        }
+
+        .slide-title {
+            font-size: 4.5rem;
+            font-weight: 900;
+            background: linear-gradient(135deg, 
+                var(--secondary-light) 0%,
+                var(--secondary) 50%,
+                var(--primary-light) 100%);
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            margin-bottom: 30px;
+            text-shadow: 
+                0 5px 15px rgba(0, 0, 0, 0.3),
+                0 0 30px rgba(0, 188, 212, 0.2);
+            animation: titleGlow 4s ease-in-out infinite;
+            position: relative;
+            display: inline-block;
+            padding: 0 30px;
+        }
+
+        .slide-title::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 0;
+            right: 0;
+            height: 4px;
+            background: linear-gradient(90deg, 
+                transparent,
+                var(--secondary),
+                var(--primary),
+                transparent);
+            border-radius: 2px;
+            opacity: 0.5;
+        }
+
+        @keyframes titleGlow {
+            0%, 100% { 
+                text-shadow: 
+                    0 5px 15px rgba(0, 0, 0, 0.3),
+                    0 0 30px rgba(0, 188, 212, 0.2);
+            }
+            50% { 
+                text-shadow: 
+                    0 5px 25px rgba(0, 0, 0, 0.4),
+                    0 0 50px rgba(0, 188, 212, 0.4),
+                    0 0 80px rgba(0, 188, 212, 0.2);
+            }
+        }
+
+        .slide-subtitle {
+            font-size: 1.5rem;
+            color: rgba(255, 255, 255, 0.92);
+            max-width: 1000px;
+            margin: 0 auto;
+            line-height: 1.9;
+            text-shadow: 0 2px 15px rgba(0, 0, 0, 0.4);
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.08),
+                rgba(255, 255, 255, 0.04));
+            padding: 25px 40px;
+            border-radius: 20px;
+            backdrop-filter: blur(10px);
+            border: 1px solid rgba(255, 255, 255, 0.1);
+        }
+
+        /* Enhanced Cards Grid */
+        .cards-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+            gap: 35px;
+            flex: 1;
+            padding: 30px;
+            z-index: 3;
+            position: relative;
+        }
+
+        .card {
+            background: linear-gradient(145deg, 
+                rgba(255, 255, 255, 0.14), 
+                rgba(255, 255, 255, 0.06));
+            border-radius: 28px;
+            padding: 40px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: all 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 45px rgba(0, 0, 0, 0.3),
+                inset 0 1px 2px rgba(255, 255, 255, 0.15),
+                0 0 0 1px rgba(255, 255, 255, 0.05);
+        }
+
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(135deg, 
+                rgba(0, 188, 212, 0.18), 
+                rgba(0, 102, 204, 0.18));
+            opacity: 0;
+            transition: opacity 0.6s ease;
+            z-index: -1;
+        }
+
+        .card::after {
+            content: '';
+            position: absolute;
+            top: -100%;
+            left: -100%;
+            width: 300%;
+            height: 300%;
+            background: linear-gradient(45deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent);
+            transform: rotate(45deg);
+            transition: transform 0.8s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-20px) scale(1.04);
+            border-color: var(--secondary-light);
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(0, 188, 212, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .card:hover::before {
+            opacity: 1;
+        }
+
+        .card:hover::after {
+            transform: translateX(100%) rotate(45deg);
+        }
+
+        .card-icon {
+            width: 90px;
+            height: 90px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 22px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 40px;
+            margin-bottom: 30px;
+            box-shadow: 
+                0 20px 40px rgba(0, 0, 0, 0.4),
+                inset 0 4px 8px rgba(255, 255, 255, 0.3),
+                inset 0 -4px 8px rgba(0, 0, 0, 0.2);
+            animation: iconFloat 5s ease-in-out infinite;
+            position: relative;
+            overflow: hidden;
+            transition: transform 0.3s ease;
+        }
+
+        .card-icon::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(
+                45deg,
+                transparent,
+                rgba(255, 255, 255, 0.4),
+                transparent
+            );
+            transform: rotate(45deg);
+            animation: shine 4s infinite;
+        }
+
+        @keyframes iconFloat {
+            0%, 100% { 
+                transform: translateY(0) rotate(0deg) scale(1); 
+            }
+            25% { 
+                transform: translateY(-15px) rotate(3deg) scale(1.05); 
+            }
+            75% { 
+                transform: translateY(8px) rotate(-3deg) scale(0.98); 
+            }
+        }
+
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(45deg); }
+            100% { transform: translateX(100%) rotate(45deg); }
+        }
+
+        .card-title {
+            font-size: 1.7rem;
+            font-weight: 800;
+            margin-bottom: 20px;
+            color: var(--secondary-light);
+            position: relative;
+            display: inline-block;
+            padding-bottom: 12px;
+        }
+
+        .card-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 4px;
+            background: linear-gradient(90deg, var(--accent), var(--accent-light));
+            border-radius: 2px;
+            transition: width 0.4s ease;
+        }
+
+        .card:hover .card-title::after {
+            width: 100px;
+        }
+
+        .card-content {
+            color: rgba(255, 255, 255, 0.96);
+            line-height: 1.9;
+            font-size: 1.18rem;
+            text-align: justify;
+        }
+
+        /* Enhanced Timeline */
+        .timeline-container {
+            position: relative;
+            flex: 1;
+            padding: 60px;
+            z-index: 3;
+            overflow-y: auto;
+            max-height: calc(100vh - 200px);
+        }
+
+        .timeline {
+            position: relative;
+            max-width: 1000px;
+            margin: 0 auto;
+        }
+
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            width: 8px;
+            height: 100%;
+            background: linear-gradient(to bottom, 
+                transparent 0%,
+                var(--secondary) 15%,
+                var(--primary) 50%,
+                var(--secondary) 85%,
+                transparent 100%);
+            border-radius: 4px;
+            box-shadow: 
+                0 0 30px var(--secondary),
+                0 0 60px rgba(0, 188, 212, 0.4);
+        }
+
+        .timeline-item {
+            position: relative;
+            margin: 60px 0;
+            width: 48%;
+            padding: 35px;
+            background: linear-gradient(135deg, 
+                rgba(255, 255, 255, 0.14), 
+                rgba(255, 255, 255, 0.06));
+            border-radius: 24px;
+            backdrop-filter: blur(20px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            box-shadow: 
+                0 15px 35px rgba(0, 0, 0, 0.3),
+                inset 0 1px 2px rgba(255, 255, 255, 0.15);
+        }
+
+        .timeline-item:hover {
+            transform: translateY(-12px) scale(1.04);
+            background: linear-gradient(135deg, 
+                rgba(0, 188, 212, 0.22), 
+                rgba(0, 102, 204, 0.22));
+            border-color: var(--secondary);
+            box-shadow: 
+                0 25px 50px rgba(0, 0, 0, 0.4),
+                0 0 40px rgba(0, 188, 212, 0.3),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .timeline-item:nth-child(odd) {
+            margin-right: 52%;
+            animation: slideInRight 0.8s ease-out;
+        }
+
+        .timeline-item:nth-child(even) {
+            margin-left: 52%;
+            animation: slideInLeft 0.8s ease-out;
+        }
+
+        @keyframes slideInRight {
+            from {
+                transform: translateX(100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        @keyframes slideInLeft {
+            from {
+                transform: translateX(-100px);
+                opacity: 0;
+            }
+            to {
+                transform: translateX(0);
+                opacity: 1;
+            }
+        }
+
+        .timeline-dot {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--secondary), var(--primary));
+            border-radius: 50%;
+            box-shadow: 
+                0 0 40px var(--secondary),
+                0 0 80px rgba(0, 188, 212, 0.5),
+                inset 0 0 10px rgba(255, 255, 255, 0.5);
+            animation: dotGlow 3s infinite;
+            z-index: 2;
+        }
+
+        @keyframes dotGlow {
+            0%, 100% { 
+                box-shadow: 
+                    0 0 40px var(--secondary),
+                    0 0 80px rgba(0, 188, 212, 0.5),
+                    inset 0 0 10px rgba(255, 255, 255, 0.5);
+            }
+            50% { 
+                box-shadow: 
+                    0 0 60px var(--secondary),
+                    0 0 120px rgba(0, 188, 212, 0.7),
+                    inset 0 0 15px rgba(255, 255, 255, 0.7);
+            }
+        }
+
+        .timeline-item:nth-child(odd) .timeline-dot {
+            right: -44px;
+        }
+
+        .timeline-item:nth-child(even) .timeline-dot {
+            left: -44px;
+        }
+
+        .timeline-item h3 {
+            font-size: 1.6rem;
+            color: var(--secondary-light);
+            margin-bottom: 15px;
+            font-weight: 700;
+        }
+
+        .timeline-item p {
+            color: rgba(255, 255, 255, 0.95);
+            line-height: 1.8;
+            font-size: 1.15rem;
+        }
+
+        /* Enhanced Stats Grid */
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 35px;
+            padding: 45px;
+            margin-bottom: 45px;
+        }
+
+        .stat-card {
+            background: linear-gradient(135deg, 
+                rgba(0, 102, 204, 0.28), 
+                rgba(0, 188, 212, 0.28));
+            border-radius: 28px;
+            padding: 45px 35px;
+            text-align: center;
+            border: 2px solid rgba(255, 255, 255, 0.2);
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            cursor: pointer;
+            backdrop-filter: blur(15px);
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 20px 45px rgba(0, 0, 0, 0.4),
+                inset 0 0 20px rgba(255, 255, 255, 0.1);
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(45deg,
+                transparent,
+                rgba(255, 255, 255, 0.1),
+                transparent);
+            transform: translateX(-100%);
+            transition: transform 0.6s ease;
+        }
+
+        .stat-card:hover {
+            transform: translateY(-15px) scale(1.06);
+            border-color: var(--secondary-light);
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 60px rgba(0, 188, 212, 0.5),
+                inset 0 0 30px rgba(255, 255, 255, 0.15);
+        }
+
+        .stat-card:hover::before {
+            transform: translateX(100%);
+        }
+
+        .stat-number {
+            font-size: 4.5rem;
+            font-weight: 900;
+            color: var(--secondary-light);
+            margin-bottom: 15px;
+            text-shadow: 
+                0 0 40px var(--secondary),
+                0 0 80px rgba(0, 188, 212, 0.5);
+            animation: numberPulse 3s infinite;
+            position: relative;
+            display: inline-block;
+        }
+
+        @keyframes numberPulse {
+            0%, 100% { 
+                transform: scale(1);
+                text-shadow: 
+                    0 0 40px var(--secondary),
+                    0 0 80px rgba(0, 188, 212, 0.5);
+            }
+            50% { 
+                transform: scale(1.05);
+                text-shadow: 
+                    0 0 60px var(--secondary),
+                    0 0 120px rgba(0, 188, 212, 0.7);
+            }
+        }
+
+        .stat-label {
+            font-size: 1.35rem;
+            color: rgba(255, 255, 255, 0.96);
+            font-weight: 600;
+            line-height: 1.7;
+            padding: 0 15px;
+        }
+
+        /* Enhanced Interactive Map */
+        .interactive-map {
+            position: relative;
+            width: 100%;
+            height: 600px;
+            background: linear-gradient(135deg, 
+                rgba(10, 26, 42, 0.85), 
+                rgba(0, 43, 77, 0.85));
+            border-radius: 28px;
+            overflow: hidden;
+            border: 2px solid rgba(255, 255, 255, 0.25);
+            margin-top: 45px;
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.5),
+                inset 0 1px 2px rgba(255, 255, 255, 0.15);
+        }
+
+        .map-point {
+            position: absolute;
+            width: 28px;
+            height: 28px;
+            background: linear-gradient(135deg, var(--danger), var(--accent));
+            border-radius: 50%;
+            cursor: pointer;
+            box-shadow: 
+                0 0 40px var(--danger),
+                0 0 80px rgba(229, 57, 53, 0.5);
+            animation: mapPulse 3s infinite;
+            transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 2;
+        }
+
+        .map-point:hover {
+            transform: scale(1.8);
+            box-shadow: 
+                0 0 80px var(--danger),
+                0 0 160px rgba(229, 57, 53, 0.7);
+        }
+
+        @keyframes mapPulse {
+            0%, 100% { 
+                transform: scale(1);
+                box-shadow: 
+                    0 0 40px var(--danger),
+                    0 0 80px rgba(229, 57, 53, 0.5);
+            }
+            50% { 
+                transform: scale(1.3);
+                box-shadow: 
+                    0 0 60px var(--danger),
+                    0 0 120px rgba(229, 57, 53, 0.7);
+            }
+        }
+
+        .map-point::after {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            transform: translate(-50%, -50%);
+            width: 70px;
+            height: 70px;
+            border: 3px solid var(--danger);
+            border-radius: 50%;
+            animation: mapRipple 3s infinite;
+            opacity: 0.6;
+        }
+
+        @keyframes mapRipple {
+            0% { 
+                transform: translate(-50%, -50%) scale(0.6); 
+                opacity: 0.6; 
+            }
+            100% { 
+                transform: translate(-50%, -50%) scale(2.5); 
+                opacity: 0; 
+            }
+        }
+
+        /* Enhanced Progress Bar */
+        .progress-container {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            z-index: 200;
+            backdrop-filter: blur(8px);
+        }
+
+        .progress-bar {
+            height: 100%;
+            background: linear-gradient(90deg, 
+                var(--secondary) 0%,
+                var(--primary) 50%,
+                var(--secondary) 100%);
+            width: 0%;
+            transition: width 0.4s ease;
+            position: relative;
+            overflow: hidden;
+            box-shadow: 
+                0 0 30px var(--secondary),
+                0 0 60px rgba(0, 188, 212, 0.4);
+        }
+
+        .progress-bar::after {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                transparent,
+                rgba(255, 255, 255, 0.6),
+                transparent);
+            animation: progressShine 2.5s infinite;
+        }
+
+        @keyframes progressShine {
+            0% { left: -100%; }
+            100% { left: 100%; }
+        }
+
+        /* Enhanced Control Buttons */
+        .control-buttons {
+            position: fixed;
+            bottom: 45px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 28px;
+            z-index: 100;
+            flex-wrap: wrap;
+            justify-content: center;
+            padding: 0 20px;
+        }
+
+        .control-btn {
+            padding: 20px 45px;
+            background: linear-gradient(135deg, 
+                var(--secondary), 
+                var(--primary));
+            border: none;
+            border-radius: 50px;
+            color: white;
+            font-size: 1.15rem;
+            font-weight: 700;
+            cursor: pointer;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            display: flex;
+            align-items: center;
+            gap: 14px;
+            box-shadow: 
+                0 20px 45px rgba(0, 0, 0, 0.4),
+                0 0 35px rgba(0, 188, 212, 0.4);
+            position: relative;
+            overflow: hidden;
+            letter-spacing: 0.5px;
+        }
+
+        .control-btn::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg,
+                transparent,
+                rgba(255, 255, 255, 0.25),
+                transparent);
+            transition: left 0.7s ease;
+        }
+
+        .control-btn:hover {
+            transform: translateY(-10px);
+            box-shadow: 
+                0 30px 60px rgba(0, 0, 0, 0.5),
+                0 0 50px rgba(0, 188, 212, 0.6);
+        }
+
+        .control-btn:hover::before {
+            left: 100%;
+        }
+
+        /* Enhanced Info Panel */
+        .info-panel {
+            position: fixed;
+            bottom: 130px;
+            right: 45px;
+            background: linear-gradient(135deg, 
+                rgba(10, 26, 42, 0.98), 
+                rgba(0, 43, 77, 0.98));
+            backdrop-filter: blur(25px);
+            border-radius: 22px;
+            padding: 28px;
+            max-width: 380px;
+            border: 1px solid rgba(255, 255, 255, 0.25);
+            transform: translateY(35px) scale(0.95);
+            opacity: 0;
+            visibility: hidden;
+            transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+            z-index: 100;
+            box-shadow: 
+                0 25px 60px rgba(0, 0, 0, 0.5),
+                inset 0 1px 2px rgba(255, 255, 255, 0.15);
+        }
+
+        .info-panel.show {
+            transform: translateY(0) scale(1);
+            opacity: 1;
+            visibility: visible;
+        }
+
+        .info-panel::before {
+            content: '';
+            position: absolute;
+            top: -12px;
+            right: 45px;
+            border-width: 12px;
+            border-style: solid;
+            border-color: transparent transparent rgba(10, 26, 42, 0.98) transparent;
+            filter: drop-shadow(0 -2px 2px rgba(0, 0, 0, 0.2));
+        }
+
+        .info-panel h3 {
+            color: var(--secondary-light);
+            margin-bottom: 18px;
+            font-size: 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+
+        .info-panel p {
+            color: rgba(255, 255, 255, 0.96);
+            line-height: 1.8;
+            font-size: 1.15rem;
+        }
+
+        /* Slide Content Container */
+        .slide-content-container {
+            flex: 1;
+            padding: 35px;
+            z-index: 3;
+            position: relative;
+            overflow-y: auto;
+            max-height: calc(100vh - 200px);
+        }
+
+        /* Water Drops Animation */
+        .water-drops {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 2;
+            opacity: 0.15;
+        }
+
+        .water-drop {
+            position: absolute;
+            width: 5px;
+            height: 5px;
+            background: var(--secondary-light);
+            border-radius: 50%;
+            animation: waterDropFall linear infinite;
+            box-shadow: 0 0 15px var(--secondary);
+            filter: blur(1px);
+        }
+
+        @keyframes waterDropFall {
+            0% { 
+                transform: translateY(-100px) rotate(0deg); 
+                opacity: 0; 
+            }
+            10% { opacity: 0.6; }
+            90% { opacity: 0.6; }
+            100% { 
+                transform: translateY(100vh) rotate(720deg); 
+                opacity: 0; 
+            }
+        }
+
+        /* Floating Marine Life */
+        .marine-life {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 1;
+        }
+
+        .marine-creature {
+            position: absolute;
+            font-size: 48px;
+            animation: creatureFloat 15s ease-in-out infinite;
+            opacity: 0.2;
+            filter: drop-shadow(0 0 10px rgba(0, 188, 212, 0.3));
+        }
+
+        @keyframes creatureFloat {
+            0%, 100% { 
+                transform: translate(0, 0) rotate(0deg) scale(1); 
+            }
+            25% { 
+                transform: translate(40px, -30px) rotate(10deg) scale(1.1); 
+            }
+            50% { 
+                transform: translate(0, -60px) rotate(0deg) scale(1); 
+            }
+            75% { 
+                transform: translate(-40px, -30px) rotate(-10deg) scale(0.9); 
+            }
+        }
+
+        /* Custom Scrollbar */
+        .slide-content-container::-webkit-scrollbar,
+        .timeline-container::-webkit-scrollbar {
+            width: 12px;
+        }
+
+        .slide-content-container::-webkit-scrollbar-track,
+        .timeline-container::-webkit-scrollbar-track {
+            background: rgba(255, 255, 255, 0.08);
+            border-radius: 6px;
+            margin: 20px;
+        }
+
+        .slide-content-container::-webkit-scrollbar-thumb,
+        .timeline-container::-webkit-scrollbar-thumb {
+            background: linear-gradient(var(--secondary), var(--primary));
+            border-radius: 6px;
+            border: 3px solid rgba(255, 255, 255, 0.12);
+        }
+
+        .slide-content-container::-webkit-scrollbar-thumb:hover,
+        .timeline-container::-webkit-scrollbar-thumb:hover {
+            background: linear-gradient(var(--secondary-light), var(--secondary));
+        }
+
+        /* Responsive Design */
+        @media (max-width: 1400px) {
+            .slide-title {
+                font-size: 3.8rem;
+            }
+            
+            .cards-grid {
+                grid-template-columns: repeat(auto-fit, minmax(320px, 1fr));
+            }
+            
+            .sidebar {
+                width: 85px;
+            }
+        }
+
+        @media (max-width: 1200px) {
+            .slide {
+                padding: 45px;
+            }
+            
+            .slide-title {
+                font-size: 3.2rem;
+            }
+            
+            .slide-subtitle {
+                font-size: 1.4rem;
+            }
+            
+            .cards-grid {
+                gap: 28px;
+                padding: 25px;
+            }
+            
+            .card {
+                padding: 35px;
+            }
+        }
+
+        @media (max-width: 992px) {
+            .sidebar {
+                display: none;
+            }
+            
+            .floating-nav {
+                right: 20px;
+                padding: 20px 15px;
+                gap: 15px;
+            }
+            
+            .nav-item {
+                width: 48px;
+                height: 48px;
+                font-size: 20px;
+            }
+            
+            .slide-title {
+                font-size: 2.8rem;
+            }
+            
+            .slide-subtitle {
+                font-size: 1.3rem;
+                padding: 20px 30px;
+            }
+            
+            .cards-grid {
+                grid-template-columns: 1fr;
+            }
+            
+            .timeline-container {
+                padding: 30px;
+            }
+            
+            .timeline-item {
+                width: 90%;
+                margin: 30px auto;
+            }
+            
+            .timeline-item:nth-child(odd),
+            .timeline-item:nth-child(even) {
+                margin: 30px auto;
+            }
+            
+            .timeline::before {
+                display: none;
+            }
+            
+            .timeline-dot {
+                display: none;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .slide {
+                padding: 30px 20px;
+            }
+            
+            .slide-title {
+                font-size: 2.4rem;
+                padding: 0 20px;
+            }
+            
+            .slide-subtitle {
+                font-size: 1.2rem;
+                padding: 18px 25px;
+            }
+            
+            .card {
+                padding: 28px;
+            }
+            
+            .card-icon {
+                width: 75px;
+                height: 75px;
+                font-size: 35px;
+            }
+            
+            .card-title {
+                font-size: 1.5rem;
+            }
+            
+            .card-content {
+                font-size: 1.1rem;
+            }
+            
+            .stat-number {
+                font-size: 3.5rem;
+            }
+            
+            .stat-label {
+                font-size: 1.2rem;
+            }
+            
+            .interactive-map {
+                height: 450px;
+                margin-top: 30px;
+            }
+            
+            .control-buttons {
+                bottom: 30px;
+                gap: 15px;
+            }
+            
+            .control-btn {
+                padding: 16px 35px;
+                font-size: 1.05rem;
+            }
+            
+            .info-panel {
+                right: 20px;
+                max-width: 320px;
+                padding: 22px;
+            }
+        }
+
+        @media (max-width: 576px) {
+            .slide-title {
+                font-size: 2rem;
+            }
+            
+            .slide-subtitle {
+                font-size: 1.1rem;
+                padding: 15px 20px;
+            }
+            
+            .cards-grid {
+                padding: 20px 15px;
+                gap: 20px;
+            }
+            
+            .card {
+                padding: 25px 20px;
+            }
+            
+            .card-icon {
+                width: 65px;
+                height: 65px;
+                font-size: 30px;
+                margin-bottom: 20px;
+            }
+            
+            .stats-grid {
+                padding: 30px 20px;
+                gap: 25px;
+            }
+            
+            .stat-card {
+                padding: 35px 25px;
+            }
+            
+            .stat-number {
+                font-size: 3rem;
+            }
+            
+            .control-buttons {
+                flex-direction: column;
+                align-items: center;
+                width: 90%;
+            }
+            
+            .control-btn {
+                width: 100%;
+                justify-content: center;
+            }
+        }
+
+        /* Print Styles */
+        @media print {
+            .floating-nav,
+            .sidebar,
+            .control-buttons,
+            .progress-container,
+            .info-panel,
+            .ocean-bg,
+            .particles,
+            .water-drops,
+            .marine-life {
+                display: none !important;
+            }
+            
+            body {
+                background: white !important;
+                color: black !important;
+            }
+            
+            .slide {
+                position: relative !important;
+                display: block !important;
+                opacity: 1 !important;
+                transform: none !important;
+                page-break-after: always;
+            }
+            
+            .card,
+            .timeline-item,
+            .stat-card {
+                box-shadow: none !important;
+                border: 2px solid #ddd !important;
+                background: white !important;
+                color: black !important;
+            }
+            
+            .slide-title {
+                color: black !important;
+                background: none !important;
+                -webkit-background-clip: initial !important;
+                background-clip: initial !important;
+            }
+        }
+    </style>
+</head>
+<body>
+    <!-- Ocean Background -->
+    <div class="ocean-bg">
+        <div class="ocean-layer"></div>
+        <div class="ocean-layer"></div>
+        <div class="ocean-layer"></div>
+    </div>
+    
+    <!-- Floating Particles -->
+    <div class="particles" id="particles"></div>
+    
+    <!-- Water Drops -->
+    <div class="water-drops" id="waterDrops"></div>
+    
+    <!-- Marine Life -->
+    <div class="marine-life" id="marineLife"></div>
+    
+    <!-- Progress Bar -->
+    <div class="progress-container">
+        <div class="progress-bar" id="progressBar"></div>
+    </div>
+    
+    <!-- Floating Navigation -->
+    <nav class="floating-nav" id="floatingNav">
+        <div class="nav-item active" onclick="goToSlide(1)">
+            <i class="fas fa-home"></i>
+            <span class="nav-tooltip">البداية</span>
+        </div>
+        <div class="nav-item" onclick="goToSlide(2)">
+            <i class="fas fa-industry"></i>
+            <span class="nav-tooltip">مصادر التلوث</span>
+        </div>
+        <div class="nav-item" onclick="goToSlide(3)">
+            <i class="fas fa-flask"></i>
+            <span class="nav-tooltip">أنواع التلوث</span>
+        </div>
+        <div class="nav-item" onclick="goToSlide(4)">
+            <i class="fas fa-tree"></i>
+            <span class="nav-tooltip">تأثير بيئي</span>
+        </div>
+        <div class="nav-item" onclick="goToSlide(5)">
+            <i class="fas fa-user-friends"></i>
+            <span class="nav-tooltip">تأثير بشري</span>
+        </div>
+        <div class="nav-item" onclick="goToSlide(6)">
+            <i class="fas fa-water"></i>
+            <span class="nav-tooltip">نهر النيل</span>
+        </div>
+        <div class="nav-item" onclick="goToSlide(7)">
+            <i class="fas fa-microscope"></i>
+            <span class="nav-tooltip">التقنيات</span>
+        </div>
+        <div class="nav-item" onclick="goToSlide(8)">
+            <i class="fas fa-lightbulb"></i>
+            <span class="nav-tooltip">الحلول</span>
+        </div>
+        <div class="nav-item" onclick="goToSlide(9)">
+            <i class="fas fa-hands-helping"></i>
+            <span class="nav-tooltip">الدور الفردي</span>
+        </div>
+        <div class="nav-item" onclick="goToSlide(10)">
+            <i class="fas fa-chart-line"></i>
+            <span class="nav-tooltip">المستقبل</span>
+        </div>
+    </nav>
+
+    <!-- Info Panel -->
+    <div class="info-panel" id="infoPanel">
+        <h3>
+            <i class="fas fa-info-circle"></i>
+            <span>معلومات سريعة</span>
+        </h3>
+        <p id="infoContent">تأثير تلوث المياه على البيئة والإنسان</p>
+        <div style="margin-top: 20px; padding-top: 18px; border-top: 1px solid rgba(255, 255, 255, 0.15);">
+            <small style="color: rgba(255, 255, 255, 0.75); display: flex; align-items: center; gap: 8px;">
+                <i class="fas fa-mouse-pointer"></i>
+                انقر على أي عنصر لمزيد من المعلومات
+            </small>
+        </div>
+    </div>
+
+    <!-- Main Container -->
+    <div class="main-container">
+        <!-- Sidebar -->
+        <aside class="sidebar">
+            <div class="sidebar-icon active" onclick="goToSlide(1)">
+                <i class="fas fa-home"></i>
+            </div>
+            <div class="sidebar-icon" onclick="goToSlide(2)">
+                <i class="fas fa-industry"></i>
+            </div>
+            <div class="sidebar-icon" onclick="goToSlide(3)">
+                <i class="fas fa-flask"></i>
+            </div>
+            <div class="sidebar-icon" onclick="goToSlide(4)">
+                <i class="fas fa-tree"></i>
+            </div>
+            <div class="sidebar-icon" onclick="goToSlide(5)">
+                <i class="fas fa-user-friends"></i>
+            </div>
+            <div class="sidebar-icon" onclick="goToSlide(6)">
+                <i class="fas fa-water"></i>
+            </div>
+            <div class="sidebar-icon" onclick="goToSlide(7)">
+                <i class="fas fa-microscope"></i>
+            </div>
+            <div class="sidebar-icon" onclick="goToSlide(8)">
+                <i class="fas fa-lightbulb"></i>
+            </div>
+            <div class="sidebar-icon" onclick="goToSlide(9)">
+                <i class="fas fa-hands-helping"></i>
+            </div>
+            <div class="sidebar-icon" onclick="goToSlide(10)">
+                <i class="fas fa-chart-line"></i>
+            </div>
+        </aside>
+
+        <!-- Content Area -->
+        <main class="content-area">
+            <div class="slides-container">
+                <!-- Slide 1: Introduction -->
+                <section class="slide active" id="slide1">
+                    <header class="slide-header">
+                        <h1 class="slide-title">💧 مستقبل المياه</h1>
+                        <p class="slide-subtitle">
+                            رحلة تفاعلية شاملة تستكشف تحدي تلوث المياه من جذوره إلى حلوله، 
+                            وتسلط الضوء على أهمية الحفاظ على هذا المورد الحيوي للأجيال القادمة
+                        </p>
+                    </header>
+                    <div class="slide-content-container">
+                        <div class="cards-grid">
+                            <article class="card" onclick="showInfo('وفقاً لمنظمة الصحة العالمية، يفتقر 2.2 مليار شخص للمياه النظيفة')">
+                                <div class="card-icon">🌍</div>
+                                <h3 class="card-title">التحدي العالمي</h3>
+                                <p class="card-content">تلوث المياه يمثل تهديداً وجودياً يؤثر على كل كائن حي، حيث يتسبب في وفاة أكثر من 1.8 مليون شخص سنوياً بسبب الأمراض المرتبطة بالمياه الملوثة، ويؤثر على الاقتصادات العالمية بشكل كبير.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('80% من مياه الصرف الصحي تعود للبيئة دون معالجة كافية')">
+                                <div class="card-icon">⚠️</div>
+                                <h3 class="card-title">حجم الكارثة</h3>
+                                <p class="card-content">المحيطات تستقبل سنوياً أكثر من 8 ملايين طن من البلاستيك، بينما تصل نسبة المياه العذبة الملوثة إلى 70% في المناطق الصناعية، مما يهدد التنوع البيولوجي والأنظمة البيئية العالمية.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('كل دولار يستثمر في المياه النظيفة يعود بـ 4-8 دولارات فوائد اقتصادية')">
+                                <div class="card-icon">💡</div>
+                                <h3 class="card-title">فرص الإنقاذ</h3>
+                                <p class="card-content">التقنيات الحديثة والعمل الجماعي يمكنهما عكس اتجاه التلوث وحماية مواردنا المائية للأجيال القادمة، مع تحقيق فوائد اقتصادية وصحية هائلة تصل إلى 8 دولارات لكل دولار مستثمر.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 2: Pollution Sources -->
+                <section class="slide" id="slide2">
+                    <header class="slide-header">
+                        <h1 class="slide-title">🏭 مصادر التلوث</h1>
+                        <p class="slide-subtitle">
+                            تعرف على الأسباب الرئيسية التي تؤدي إلى تدهور جودة المياه وتدمير النظم البيئية المائية
+                        </p>
+                    </header>
+                    <div class="slide-content-container">
+                        <div class="cards-grid">
+                            <article class="card" onclick="showInfo('الصناعة مسؤولة عن 70% من التلوث الكيميائي للمياه عالمياً')">
+                                <div class="card-icon">🏭</div>
+                                <h3 class="card-title">المخلفات الصناعية</h3>
+                                <p class="card-content">تصريف المياه الصناعية المحملة بالمواد الكيميائية السامة والمعادن الثقيلة مثل الرصاص والزئبق والكادميوم مباشرة في المجاري المائية دون معالجة كافية أو رقابة فعالة.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('80% من مياه الصرف الصحي تعود للبيئة دون معالجة في الدول النامية')">
+                                <div class="card-icon">🚽</div>
+                                <h3 class="card-title">الصرف الصحي غير المعالج</h3>
+                                <p class="card-content">تسرب مياه الصرف الصحي إلى المياه الجوفية والأنهار، حاملة معها بكتيريا قاتلة وفيروسات خطيرة وملوثات عضوية ضارة بالصحة العامة والبيئة.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('الزراعة مسؤولة عن 78% من تلوث المياه بالنيتروجين والفوسفور')">
+                                <div class="card-icon">🌾</div>
+                                <h3 class="card-title">المبيدات والأسمدة</h3>
+                                <p class="card-content">تسرب المواد الكيميائية من الحقول الزراعية إلى المياه الجوفية والأنهار مع مياه الري والأمطار، مما يسبب ظاهرة التخثث الضارة والموت الجماعي للكائنات المائية.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('تسرب 4.9 مليون برميل نفط سنوياً إلى المحيطات')">
+                                <div class="card-icon">🛢️</div>
+                                <h3 class="card-title">التسربات النفطية</h3>
+                                <p class="card-content">حوادث ناقلات النفط والتسربات من منصات الحفر البحرية تسبب كوارث بيئية مدمرة للحياة البحرية والنظم البيئية الساحلية، وتحتاج لعقود للتعافي.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 3: Pollution Types -->
+                <section class="slide" id="slide3">
+                    <header class="slide-header">
+                        <h1 class="slide-title">🔬 أنواع التلوث</h1>
+                        <p class="slide-subtitle">
+                            استكشاف الأشكال المختلفة للتلوث المائي وآثارها المدمرة على البيئة والصحة
+                        </p>
+                    </header>
+                    <div class="slide-content-container">
+                        <div class="timeline-container">
+                            <div class="timeline">
+                                <article class="timeline-item" onclick="showInfo('الرصاص يسبب تلفاً في الجهاز العصبي خاصة عند الأطفال')">
+                                    <div class="timeline-dot"></div>
+                                    <h3>التلوث الكيميائي</h3>
+                                    <p>معادن ثقيلة مثل الرصاص والزئبق والكادميوم والكروم تتراكم في الأنسجة الحية وتسبب أمراضاً مزمنة خطيرة كالتسمم وفشل الأعضاء والسرطان.</p>
+                                </article>
+                                <article class="timeline-item" onclick="showInfo('الكوليرا تقتل 100 ألف شخص سنوياً')">
+                                    <div class="timeline-dot"></div>
+                                    <h3>التلوث البيولوجي</h3>
+                                    <p>بكتيريا، فيروسات، طفيليات، وديدان تسبب أمراضاً خطيرة مثل الكوليرا والتيفوئيد والتهاب الكبد والإسهال المائي الذي يقتل الأطفال خاصة.</p>
+                                </article>
+                                <article class="timeline-item" onclick="showInfo('ارتفاع درجة الحرارة 2°C يخفض الأكسجين في الماء 20%')">
+                                    <div class="timeline-dot"></div>
+                                    <h3>التلوث الحراري</h3>
+                                    <p>مياه التبريد الساخنة من المصانع ومحطات الطاقة تقتل الكائنات الحية وتقلل الأكسجين المذاب، مما يخل بالتوازن البيئي ويدمر النظم البيئية.</p>
+                                </article>
+                                <article class="timeline-item" onclick="showInfo('تلوث إشعاعي قد يستمر لملايين السنين')">
+                                    <div class="timeline-dot"></div>
+                                    <h3>التلوث الإشعاعي</h3>
+                                    <p>نفايات نووية من المفاعلات والمستشفيات والمختبرات تلوث المياه لمدة طويلة جداً وتشكل خطراً بيئياً هائلاً على الأجيال القادمة.</p>
+                                </article>
+                                <article class="timeline-item" onclick="showInfo('البقع النفطية تقتل مليون طائر بحري سنوياً')">
+                                    <div class="timeline-dot"></div>
+                                    <h3>التلوث النفطي</h3>
+                                    <p>بقع النفط تغطي سطح الماء وتمنع دخول الأكسجين وتسبب اختناق الكائنات البحرية وتدمير النظم البيئية وموت الشعاب المرجانية.</p>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 4: Environmental Impact -->
+                <section class="slide" id="slide4">
+                    <header class="slide-header">
+                        <h1 class="slide-title">🌿 التأثير البيئي</h1>
+                        <p class="slide-subtitle">
+                            كيف يغير التلوث المائي من نظمنا البيئية ويؤثر على التنوع الحيوي؟
+                        </p>
+                    </header>
+                    <div class="slide-content-container">
+                        <div class="stats-grid">
+                            <article class="stat-card" onclick="showInfo('الطحالب السامة تقتل الأسماك وتسبب نقص الأكسجين')">
+                                <div class="stat-number">85%</div>
+                                <div class="stat-label">من الأراضي الرطبة في العالم تأثرت سلبياً بالتلوث المائي</div>
+                            </article>
+                            <article class="stat-card" onclick="showInfo('30% من الشعاب المرجانية مهددة بالاختفاء')">
+                                <div class="stat-number">40%</div>
+                                <div class="stat-label">انخفاض في أعداد الكائنات البحرية بسبب التلوث خلال 40 سنة</div>
+                            </article>
+                            <article class="stat-card" onclick="showInfo('تخثث المياه يخلق مناطق ميتة بلا حياة بحرية')">
+                                <div class="stat-number">500+</div>
+                                <div class="stat-label">منطقة بحرية ميتة نتيجة التلوث الزراعي والصناعي</div>
+                            </article>
+                        </div>
+                        
+                        <div class="cards-grid">
+                            <article class="card" onclick="showInfo('التلوث يهدد 1/3 من أنواع الأسماك بالانقراض')">
+                                <div class="card-icon">🐟</div>
+                                <h3 class="card-title">انقراض الأنواع</h3>
+                                <p class="card-content">المعادن الثقيلة والكيماويات تتراكم في السلسلة الغذائية وتؤدي إلى موت الكائنات البحرية وتقليل التنوع البيولوجي وتهديد العديد من الأنواع بالانقراض.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('المبيدات تقتل النحل والحشرات الملقحة')">
+                                <div class="card-icon">🌺</div>
+                                <h3 class="card-title">تدمير النظم البيئية</h3>
+                                <p class="card-content">التلوث يغير من التركيبة الكيميائية للماء ويؤثر على دورة الحياة الطبيعية، مما يؤدي إلى اختلال التوازن البيئي وانهيار النظم البيئية الهشة.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('تلوث المياه الجوفية يستمر لعقود')">
+                                <div class="card-icon">⏳</div>
+                                <h3 class="card-title">تأثير طويل الأمد</h3>
+                                <p class="card-content">بعض الملوثات تبقى في البيئة لعقود طويلة وتنتقل عبر السلسلة الغذائية، مما يجعل آثار التلوث مستمرة حتى بعد وقف مصادر التلوث.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 5: Human Impact -->
+                <section class="slide" id="slide5">
+                    <header class="slide-header">
+                        <h1 class="slide-title">👥 التأثير البشري</h1>
+                        <p class="slide-subtitle">
+                            الآثار الصحية والاقتصادية والاجتماعية لتلوث المياه على المجتمعات البشرية
+                        </p>
+                    </header>
+                    <div class="slide-content-container">
+                        <div class="stats-grid">
+                            <article class="stat-card" onclick="showInfo('الإسهال المائي ثاني أكبر قاتل للأطفال تحت 5 سنوات')">
+                                <div class="stat-number">1.8M</div>
+                                <div class="stat-label">شخص يموت سنوياً بسبب الأمراض المرتبطة بالمياه الملوثة</div>
+                            </article>
+                            <article class="stat-card" onclick="showInfo('تلوث المياه يكلف الاقتصاد العالمي 260 مليار دولار سنوياً')">
+                                <div class="stat-number">$260B</div>
+                                <div class="stat-label">تكلفة سنوية لتلوث المياه على الاقتصاد العالمي</div>
+                            </article>
+                            <article class="stat-card" onclick="showInfo('40% من سكان العالم يعانون من ندرة المياه')">
+                                <div class="stat-number">2.2B</div>
+                                <div class="stat-label">شخص يفتقرون لمياه شرب آمنة ونظيفة</div>
+                            </article>
+                        </div>
+                        
+                        <div class="cards-grid">
+                            <article class="card" onclick="showInfo('الزراعة تستخدم 70% من المياه العذبة في العالم')">
+                                <div class="card-icon">🏥</div>
+                                <h3 class="card-title">الأمراض المائية</h3>
+                                <p class="card-content">الكوليرا، التيفوئيد، التهاب الكبد، الدوسنتاريا، والديدان المعوية تنتشر عبر المياه الملوثة وتسبب معاناة بشرية هائلة وعبءاً على النظم الصحية.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('المعادن الثقيلة تسبب السرطان والتشوهات الخلقية')">
+                                <div class="card-icon">🧬</div>
+                                <h3 class="card-title">تأثيرات طويلة الأمد</h3>
+                                <p class="card-content">التعرض المزمن للملوثات الكيميائية يسبب أمراضاً خطيرة مثل السرطان، الفشل الكلوي، تلف الجهاز العصبي، والتشوهات الخلقية للأجنة.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('النساء والأطفال يقطعون 200 مليون ساعة يومياً لجلب الماء')">
+                                <div class="card-icon">⚖️</div>
+                                <h3 class="card-title">التفاوت الاجتماعي</h3>
+                                <p class="card-content">الفقراء والنساء والأطفال هم الأكثر تضرراً من تلوث المياه، حيث يتحملون العبء الأكبر في البحث عن المياه النظيفة ويعانون من سوء الصحة والتعليم.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 6: Nile River Case Study -->
+                <section class="slide" id="slide6">
+                    <header class="slide-header">
+                        <h1 class="slide-title">🌊 نهر النيل</h1>
+                        <p class="slide-subtitle">
+                            دراسة حالة: تلوث أطول نهر في العالم وأثره على 11 دولة و500 مليون شخص
+                        </p>
+                    </header>
+                    <div class="slide-content-container">
+                        <div class="interactive-map" id="nileMap">
+                            <!-- Interactive map will be generated by JavaScript -->
+                        </div>
+                        
+                        <div class="cards-grid">
+                            <article class="card" onclick="showInfo('نهر النيل يوفر 90% من مياه الشرب في مصر')">
+                                <div class="card-icon">🇪🇬</div>
+                                <h3 class="card-title">مصر: الشريان الحيوي</h3>
+                                <p class="card-content">النيل هو مصدر الحياة لمصر حيث يوفر 97% من احتياجاتها المائية، لكنه يتعرض لتلوث شديد من الصرف الصحي والزراعي والصناعي على طول مجراه.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('سد النهضة قد يؤثر على جودة المياه في مصر والسودان')">
+                                <div class="card-icon">⚡</div>
+                                <h3 class="card-title">التحديات الحديثة</h3>
+                                <p class="card-content">السدود الجديدة، التغير المناخي، والزيادة السكانية تزيد الضغط على النيل وتؤثر على جودة وكمية المياه المتاحة للدول المشاطئة.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('برامج معالجة مياه الصرف توفر 25% من المياه')">
+                                <div class="card-icon">🔄</div>
+                                <h3 class="card-title">جهود الحماية</h3>
+                                <p class="card-content">مبادرات التوعية، محطات المعالجة الحديثة، والتشريعات البيئية تساهم في الحد من تلوث النيل، لكن التحديات لا تزال أكبر من الحلول المتاحة.</p>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 7: Technologies -->
+                <section class="slide" id="slide7">
+                    <header class="slide-header">
+                        <h1 class="slide-title">🔧 التقنيات الحديثة</h1>
+                        <p class="slide-subtitle">
+                            حلول مبتكرة لمعالجة المياه ومراقبة جودتها باستخدام التكنولوجيا المتطورة
+                        </p>
+                    </header>
+                    <div class="slide-content-container">
+                        <div class="cards-grid">
+                            <article class="card" onclick="showInfo('الأغشية النانوية تزيل 99.9% من الملوثات')">
+                                <div class="card-icon">🧪</div>
+                                <h3 class="card-title">التقنيات النانوية</h3>
+                                <p class="card-content">استخدام الجسيمات النانوية والأغشية المتطورة لإزالة الملوثات الدقيقة والمعادن الثقيلة والمواد الكيميائية السامة من المياه بكفاءة عالية.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('المحطات الشمسية تعالج المياه بدون كهرباء')">
+                                <div class="card-icon">☀️</div>
+                                <h3 class="card-title">الطاقة المتجددة</h3>
+                                <p class="card-content">محطات معالجة المياه التي تعمل بالطاقة الشمسية وطاقة الرياح لتقليل التكلفة وتوسيع نطاق المعالجة في المناطق النائية والنامية.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('الذكاء الاصطناعي يتنبأ بتلوث المياه قبل حدوثه')">
+                                <div class="card-icon">🤖</div>
+                                <h3 class="card-title">الذكاء الاصطناعي</h3>
+                                <p class="card-content">أنظمة مراقبة ذكية تستخدم التعلم الآلي للكشف المبكر عن التلوث وتحليل مصادر التلوث واتخاذ قرارات استباقية لحماية الموارد المائية.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('المحاكاة الحيوية تستنسخ أنظمة تنقية الطبيعة')">
+                                <div class="card-icon">🌿</div>
+                                <h3 class="card-title">المحاكاة الحيوية</h3>
+                                <p class="card-content">تصميم أنظمة معالجة مياه مستوحاة من العمليات الطبيعية مثل تنقية المياه في الأراضي الرطبة وتصفية المياه في النظم البيئية الطبيعية.</p>
+                            </article>
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <article class="stat-card" onclick="showInfo('التقنيات الحديثة خفضت تكلفة المعالجة 60%')">
+                                <div class="stat-number">90%</div>
+                                <div class="stat-label">انخفاض في تكلفة تحلية المياه خلال العقد الماضي</div>
+                            </article>
+                            <article class="stat-card" onclick="showInfo('أجهزة الاستشعار ترسل بيانات آنية عن جودة المياه')">
+                                <div class="stat-number">24/7</div>
+                                <div class="stat-label">مراقبة مستمرة لجودة المياه عبر أجهزة الاستشعار الذكية</div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 8: Solutions -->
+                <section class="slide" id="slide8">
+                    <header class="slide-header">
+                        <h1 class="slide-title">💡 الحلول الوقائية</h1>
+                        <p class="slide-subtitle">
+                            استراتيجيات شاملة لمنع التلوث وحماية مواردنا المائية للأجيال القادمة
+                        </p>
+                    </header>
+                    <div class="slide-content-container">
+                        <div class="timeline-container">
+                            <div class="timeline">
+                                <article class="timeline-item" onclick="showInfo('الزراعة العضوية تمنع تسرب المبيدات للمياه')">
+                                    <div class="timeline-dot"></div>
+                                    <h3>الزراعة المستدامة</h3>
+                                    <p>تطبيق ممارسات الزراعة العضوية، تقليل استخدام الأسمدة الكيميائية، إنشاء مناطق عازلة حول المسطحات المائية، واستخدام أنظمة الري الدقيق.</p>
+                                </article>
+                                <article class="timeline-item" onclick="showInfo('إعادة استخدام المياه توفر 40% من الاستهلاك')">
+                                    <div class="timeline-dot"></div>
+                                    <h3>اقتصاد دائري للمياه</h3>
+                                    <p>إعادة استخدام المياه المعالجة في الزراعة والصناعة، تجميع مياه الأمطار، وتطبيق مفاهيم الاقتصاد الدائري لتعظيم الاستفادة من كل قطرة ماء.</p>
+                                </article>
+                                <article class="timeline-item" onclick="showInfo('القوانين البيئية خفضت التلوث الصناعي 70% في أوروبا')">
+                                    <div class="timeline-dot"></div>
+                                    <h3>التشريعات والرقابة</h3>
+                                    <p>تفعيل القوانين البيئية الصارمة، فرض غرامات على الملوثين، إنشاء هيئات رقابية مستقلة، وتعزيز الشفافية في بيانات جودة المياه.</p>
+                                </article>
+                                <article class="timeline-item" onclick="showInfo('الشراكة بين القطاعين العام والخاص تضاعف الاستثمارات')">
+                                    <div class="timeline-dot"></div>
+                                    <h3>الشراكات العالمية</h3>
+                                    <p>تعاون دولي لمواجهة التلوث العابر للحدود، تبادل الخبرات والتقنيات، وتمويل مشروعات معالجة المياه في الدول النامية.</p>
+                                </article>
+                                <article class="timeline-item" onclick="showInfo('كل دولار للوقاية يوفر 7 دولارات علاج')">
+                                    <div class="timeline-dot"></div>
+                                    <h3>الاستثمار في الوقاية</h3>
+                                    <p>تحويل التركيز من معالجة التلوث بعد حدوثه إلى منعه من المصدر، من خلال الاستثمار في التقنيات النظيفة والبنية التحتية المستدامة.</p>
+                                </article>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 9: Individual Role -->
+                <section class="slide" id="slide9">
+                    <header class="slide-header">
+                        <h1 class="slide-title">🤝 الدور الفردي</h1>
+                        <p class="slide-subtitle">
+                            كيف يمكن لكل فرد منا المساهمة في حماية المياه وحل أزمة التلوث؟
+                        </p>
+                    </header>
+                    <div class="slide-content-container">
+                        <div class="cards-grid">
+                            <article class="card" onclick="showInfo('تسرب صنبور واحد يهدر 15 لتر ماء يومياً')">
+                                <div class="card-icon">💧</div>
+                                <h3 class="card-title">ترشيد الاستهلاك</h3>
+                                <p class="card-content">إصلاح التسريبات، استخدام أدوات توفير المياه، تقليل وقت الاستحمام، وإعادة استخدام المياه المنزلية لري النباتات.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('كيس بلاستيك واحد يلوث المياه لمدة 1000 سنة')">
+                                <div class="card-icon">🚯</div>
+                                <h3 class="card-title">تقليل النفايات</h3>
+                                <p class="card-content">التقليل من استخدام البلاستيك ذي الاستخدام الواحد، إعادة التدوير، والتخلص الآمن من النفايات الخطرة مثل البطاريات والأدوية.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('المنتجات الخضراء تحمي المياه والبيئة')">
+                                <div class="card-icon">🛒</div>
+                                <h3 class="card-title">اختيارات مستهلك ذكي</h3>
+                                <p class="card-content">شراء منتجات صديقة للبيئة، تجنب المواد الكيميائية الضارة في المنزل، ودعم الشركات التي تتبنى ممارسات مستدامة.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('التوعية المجتمعية تضاعف تأثير الحلول')">
+                                <div class="card-icon">📢</div>
+                                <h3 class="card-title">نشر الوعي</h3>
+                                <p class="card-content">تثقيف الأبناء والأصدقاء حول أهمية المياه، المشاركة في حملات التوعية، ودعم المبادرات البيئية في المجتمع المحلي.</p>
+                            </article>
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <article class="stat-card" onclick="showInfo('توفير 20% من استهلاك المياه يحفظ 1000 لتر شهرياً للأسرة')">
+                                <div class="stat-number">20%</div>
+                                <div class="stat-label">كمية المياه التي يمكن توفيرها بتطبيق سلوكيات ترشيد بسيطة</div>
+                            </article>
+                            <article class="stat-card" onclick="showInfo('مشاركة فرد واحد تؤثر على 10 أشخاص في المتوسط')">
+                                <div class="stat-number">10×</div>
+                                <div class="stat-label">تضاعف تأثير الفرد عندما ينشر الوعي في محيطه الاجتماعي</div>
+                            </article>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Slide 10: Future & Conclusion -->
+                <section class="slide" id="slide10">
+                    <header class="slide-header">
+                        <h1 class="slide-title">🚀 نحو المستقبل</h1>
+                        <p class="slide-subtitle">
+                            رؤية مستقبلية لعالم تتوفر فيه المياه النظيفة للجميع وتوصيات عملية للبدء من اليوم
+                        </p>
+                    </header>
+                    <div class="slide-content-container">
+                        <div class="cards-grid">
+                            <article class="card" onclick="showInfo('الاستثمار في المياه سيجنب العالم خسائر تريليونية')">
+                                <div class="card-icon">📈</div>
+                                <h3 class="card-title">السيناريو المشرق</h3>
+                                <p class="card-content">عالم 2050 حيث تعالج 100% من مياه الصرف، تنخفض الأمراض المائية بنسبة 90%، ويحصل كل إنسان على مياه شرب نظيفة وآمنة.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('التغير المناخي يهدد بتقليل المياه المتاحة 40%')">
+                                <div class="card-icon">⚠️</div>
+                                <h3 class="card-title">السيناريو المتشائم</h3>
+                                <p class="card-content">استمرار الوضع الحالي سيؤدي إلى ندرة المياه لـ 5 مليارات شخص، صراعات على الموارد المائية، وانهيار أنظمة بيئية كاملة.</p>
+                            </article>
+                            <article class="card" onclick="showInfo('العمل الجماعي هو مفتاح حل أزمة المياه')">
+                                <div class="card-icon">🤲</div>
+                                <h3 class="card-title">الطريق إلى المستقبل</h3>
+                                <p class="card-content">جمع الحلول التكنولوجية، السياسات الحكيمة، والوعي المجتمعي لخلق حركة عالمية لحماية المياه لكل الأجيال القادمة.</p>
+                            </article>
+                        </div>
+                        
+                        <div class="stats-grid">
+                            <article class="stat-card" onclick="showInfo('الأهداف متاحة ويمكن تحقيقها بالعمل الجماعي')">
+                                <div class="stat-number">2030</div>
+                                <div class="stat-label">الهدف العالمي لتوفير مياه نظيفة للجميع (أجندة التنمية المستدامة)</div>
+                            </article>
+                            <article class="stat-card" onclick="showInfo('كل ثانية تمر تهدر 1000 لتر ماء في العالم')">
+                                <div class="stat-number">اليوم</div>
+                                <div class="stat-label">الوقت المناسب للبدء في التغيير واتخاذ خطوات عملية</div>
+                            </article>
+                        </div>
+                        
+                        <div style="text-align: center; margin-top: 50px; padding: 30px; background: linear-gradient(135deg, rgba(0, 102, 204, 0.2), rgba(0, 188, 212, 0.2)); border-radius: 20px; backdrop-filter: blur(10px); border: 1px solid rgba(255, 255, 255, 0.15);">
+                            <h3 style="color: var(--secondary-light); margin-bottom: 20px; font-size: 1.8rem;">📋 خطوتك الأولى اليوم</h3>
+                            <p style="color: rgba(255, 255, 255, 0.95); font-size: 1.2rem; line-height: 1.8; margin-bottom: 25px;">
+                                ابدأ بالتغيير الآن: شارك هذا العرض مع صديق، ناقش موضوع تلوث المياه في محيطك، 
+                                أو اتخذ قراراً بترشيد استهلاك المياه في منزلك. كل خطوة صغيرة تساهم في حماية هذا المورد الحيوي.
+                            </p>
+                            <button class="control-btn" onclick="goToSlide(1)" style="background: linear-gradient(135deg, var(--success), var(--secondary));">
+                                <i class="fas fa-redo"></i>
+                                <span>ابدأ الرحلة من جديد</span>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+            </div>
+        </main>
+    </div>
+
+    <!-- Control Buttons -->
+    <div class="control-buttons">
+        <button class="control-btn" onclick="prevSlide()">
+            <i class="fas fa-arrow-right"></i>
+            <span>السابق</span>
+        </button>
+        <button class="control-btn" onclick="toggleAutoPlay()" id="autoPlayBtn">
+            <i class="fas fa-play" id="playIcon"></i>
+            <span id="playText">تشغيل تلقائي</span>
+        </button>
+        <button class="control-btn" onclick="nextSlide()">
+            <span>التالي</span>
+            <i class="fas fa-arrow-left"></i>
+        </button>
+        <button class="control-btn" onclick="showInfo('عرض تفاعلي متطور عن تلوث المياه - تم التصميم بأحدث تقنيات الويب')">
+            <i class="fas fa-info-circle"></i>
+            <span>عن العرض</span>
+        </button>
+    </div>
+
+    <script>
+        // Enhanced JavaScript with better animations and interactions
+        let currentSlide = 1;
+        const totalSlides = 10;
+        let autoPlayInterval;
+        let autoPlayActive = true;
+        let isTransitioning = false;
+
+        // Create ocean particles
+        function createParticles() {
+            const container = document.getElementById('particles');
+            for (let i = 0; i < 30; i++) {
+                const particle = document.createElement('div');
+                particle.className = 'particle';
+                particle.style.width = particle.style.height = Math.random() * 150 + 50 + 'px';
+                particle.style.left = Math.random() * 100 + '%';
+                particle.style.animationDuration = Math.random() * 40 + 20 + 's';
+                particle.style.animationDelay = Math.random() * 20 + 's';
+                particle.style.opacity = Math.random() * 0.2 + 0.1;
+                container.appendChild(particle);
+            }
+        }
+
+        // Create water drops
+        function createWaterDrops() {
+            const container = document.getElementById('waterDrops');
+            for (let i = 0; i < 25; i++) {
+                const drop = document.createElement('div');
+                drop.className = 'water-drop';
+                drop.style.left = Math.random() * 100 + '%';
+                drop.style.animationDuration = Math.random() * 4 + 3 + 's';
+                drop.style.animationDelay = Math.random() * 8 + 's';
+                drop.style.width = drop.style.height = Math.random() * 6 + 4 + 'px';
+                container.appendChild(drop);
+            }
+        }
+
+        // Create marine life
+        function createMarineLife() {
+            const container = document.getElementById('marineLife');
+            const creatures = ['🐟', '🐠', '🐡', '🦀', '🦐', '🐙', '🦑', '🐚', '🌊', '💧'];
+            
+            creatures.forEach((creature, index) => {
+                const marine = document.createElement('div');
+                marine.className = 'marine-creature';
+                marine.textContent = creature;
+                marine.style.left = Math.random() * 100 + '%';
+                marine.style.top = Math.random() * 100 + '%';
+                marine.style.animationDuration = Math.random() * 20 + 10 + 's';
+                marine.style.animationDelay = index * 2 + 's';
+                marine.style.fontSize = Math.random() * 40 + 35 + 'px';
+                marine.style.opacity = Math.random() * 0.15 + 0.1;
+                container.appendChild(marine);
+            });
+        }
+
+        // Enhanced slide navigation with smooth transitions
+        function goToSlide(slideNumber) {
+            if (slideNumber < 1 || slideNumber > totalSlides || isTransitioning) return;
+            
+            isTransitioning = true;
+            const oldSlide = currentSlide;
+            currentSlide = slideNumber;
+            
+            // Hide current slide with animation
+            const currentSlideEl = document.getElementById(`slide${oldSlide}`);
+            if (currentSlideEl) {
+                currentSlideEl.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                currentSlideEl.style.opacity = '0';
+                currentSlideEl.style.transform = oldSlide < slideNumber ? 'translateX(-200px)' : 'translateX(200px)';
+                
+                setTimeout(() => {
+                    currentSlideEl.classList.remove('active');
+                    currentSlideEl.style.opacity = '1';
+                    currentSlideEl.style.transform = 'translateX(0)';
+                    
+                    // Show new slide
+                    const newSlideEl = document.getElementById(`slide${slideNumber}`);
+                    if (newSlideEl) {
+                        newSlideEl.style.transition = 'none';
+                        newSlideEl.style.opacity = '0';
+                        newSlideEl.style.transform = oldSlide < slideNumber ? 'translateX(200px)' : 'translateX(-200px)';
+                        newSlideEl.classList.add('active');
+                        
+                        void newSlideEl.offsetWidth; // Trigger reflow
+                        
+                        newSlideEl.style.transition = 'all 0.8s cubic-bezier(0.4, 0, 0.2, 1)';
+                        newSlideEl.style.opacity = '1';
+                        newSlideEl.style.transform = 'translateX(0)';
+                        
+                        // Add entrance animations to content
+                        const cards = newSlideEl.querySelectorAll('.card, .timeline-item, .stat-card');
+                        cards.forEach((card, index) => {
+                            card.style.animation = 'none';
+                            void card.offsetWidth;
+                            card.style.animation = `slideIn 0.6s ease-out ${index * 0.1}s both`;
+                        });
+                    }
+                    
+                    updateNavigation();
+                    updateProgress();
+                    showSlideInfo(slideNumber);
+                    
+                    if (slideNumber === 6) {
+                        setTimeout(createNileMap, 500);
+                    }
+                    
+                    isTransitioning = false;
+                }, 800);
+            }
+        }
+
+        // Update navigation indicators
+        function updateNavigation() {
+            // Update nav items
+            document.querySelectorAll('.nav-item').forEach((item, index) => {
+                if (index + 1 === currentSlide) {
+                    item.classList.add('active');
+                } else {
+                    item.classList.remove('active');
+                }
+            });
+            
+            // Update sidebar icons
+            document.querySelectorAll('.sidebar-icon').forEach((icon, index) => {
+                if (index + 1 === currentSlide) {
+                    icon.classList.add('active');
+                } else {
+                    icon.classList.remove('active');
+                }
+            });
+        }
+
+        // Update progress bar
+        function updateProgress() {
+            const progress = ((currentSlide - 1) / (totalSlides - 1)) * 100;
+            const progressBar = document.getElementById('progressBar');
+            if (progressBar) {
+                progressBar.style.width = `${progress}%`;
+            }
+        }
+
+        // Next slide function
+        function nextSlide() {
+            if (currentSlide < totalSlides) {
+                goToSlide(currentSlide + 1);
+            } else {
+                goToSlide(1);
+            }
+        }
+
+        // Previous slide function
+        function prevSlide() {
+            if (currentSlide > 1) {
+                goToSlide(currentSlide - 1);
+            } else {
+                goToSlide(totalSlides);
+            }
+        }
+
+        // Show slide information
+        function showSlideInfo(slideNumber) {
+            const infoPanel = document.getElementById('infoPanel');
+            const infoContent = document.getElementById('infoContent');
+            
+            if (!infoPanel || !infoContent) return;
+            
+            const slideInfo = {
+                1: "البداية - نظرة شاملة على أزمة تلوث المياه العالمية وتأثيراتها",
+                2: "مصادر التلوث - استكشاف الأسباب الجذرية لتدهور جودة المياه",
+                3: "أنواع التلوث - فهم الأشكال المختلفة للتلوث وآثارها",
+                4: "التأثير البيئي - كيف يدمر التلوث النظم البيئية الهشة؟",
+                5: "التأثير البشري - الآثار الصحية والاقتصادية والاجتماعية",
+                6: "نهر النيل - دراسة حالة عن تلوث أهم أنهار المنطقة",
+                7: "التقنيات الحديثة - حلول مبتكرة لمعالجة المياه",
+                8: "الحلول الوقائية - استراتيجيات لمنع انتشار التلوث",
+                9: "الدور الفردي - كيف يمكنك المساعدة في حل المشكلة؟",
+                10: "المستقبل - سيناريوهات مستقبلية وتوصيات عملية"
+            };
+            
+            infoContent.textContent = slideInfo[slideNumber] || "معلومات الشريحة";
+            infoPanel.classList.add('show');
+            
+            setTimeout(() => {
+                infoPanel.classList.remove('show');
+            }, 4000);
+        }
+
+        // Show custom information
+        function showInfo(message) {
+            const infoPanel = document.getElementById('infoPanel');
+            const infoContent = document.getElementById('infoContent');
+            
+            if (!infoPanel || !infoContent) return;
+            
+            infoContent.innerHTML = `
+                <div style="color: var(--secondary-light); margin-bottom: 10px; font-weight: 600;">
+                    <i class="fas fa-lightbulb"></i> معلومة مهمة
+                </div>
+                <div style="color: rgba(255, 255, 255, 0.95); line-height: 1.7;">${message}</div>
+            `;
+            infoPanel.classList.add('show');
+            
+            setTimeout(() => {
+                infoPanel.classList.remove('show');
+            }, 4000);
+        }
+
+        // Auto-play functionality
+        function startAutoPlay() {
+            stopAutoPlay();
+            autoPlayInterval = setInterval(() => {
+                if (!isTransitioning) {
+                    nextSlide();
+                }
+            }, 10000); // 10 seconds per slide
+            
+            // Update button
+            const playIcon = document.getElementById('playIcon');
+            const playText = document.getElementById('playText');
+            if (playIcon && playText) {
+                playIcon.className = 'fas fa-pause';
+                playText.textContent = 'إيقاف تلقائي';
+            }
+        }
+
+        function stopAutoPlay() {
+            if (autoPlayInterval) {
+                clearInterval(autoPlayInterval);
+                autoPlayInterval = null;
+                
+                // Update button
+                const playIcon = document.getElementById('playIcon');
+                const playText = document.getElementById('playText');
+                if (playIcon && playText) {
+                    playIcon.className = 'fas fa-play';
+                    playText.textContent = 'تشغيل تلقائي';
+                }
+            }
+        }
+
+        function toggleAutoPlay() {
+            autoPlayActive = !autoPlayActive;
+            if (autoPlayActive) {
+                startAutoPlay();
+            } else {
+                stopAutoPlay();
+            }
+        }
+
+        // Create Nile River interactive map
+        function createNileMap() {
+            const map = document.getElementById('slide6');
+            if (!map) return;
+            
+            let mapContainer = map.querySelector('.interactive-map');
+            if (!mapContainer) {
+                mapContainer = document.createElement('div');
+                mapContainer.className = 'interactive-map';
+                const contentContainer = map.querySelector('.slide-content-container');
+                if (contentContainer) {
+                    contentContainer.appendChild(mapContainer);
+                }
+            }
+            
+            mapContainer.innerHTML = '';
+            
+            // Add Nile River path
+            const nilePath = document.createElement('div');
+            nilePath.style.position = 'absolute';
+            nilePath.style.top = '50%';
+            nilePath.style.left = '20%';
+            nilePath.style.width = '60%';
+            nilePath.style.height = '8px';
+            nilePath.style.background = 'linear-gradient(90deg, var(--primary), var(--secondary))';
+            nilePath.style.borderRadius = '4px';
+            nilePath.style.boxShadow = '0 0 30px var(--secondary)';
+            nilePath.style.zIndex = '1';
+            mapContainer.appendChild(nilePath);
+            
+            // Add pollution points along the Nile
+            const pollutionPoints = [
+                { name: "أسوان", x: 85, y: 20, info: "مشاكل التلوث الزراعي والتصحر" },
+                { name: "قنا", x: 70, y: 40, info: "مخلفات المصانع السكرية" },
+                { name: "الأقصر", x: 60, y: 50, info: "تلوث سياحي وصرف صحي" },
+                { name: "أسيوط", x: 50, y: 60, info: "مخلفات صناعية وزراعية" },
+                { name: "المنيا", x: 40, y: 65, info: "تلوث بالكيماويات الزراعية" },
+                { name: "بني سويف", x: 30, y: 70, info: "مخلفات صناعة الأسمنت" },
+                { name: "القاهرة", x: 20, y: 75, info: "تلوث صناعي وصرف صحي" },
+                { name: "المنصورة", x: 15, y: 85, info: "تلوث زراعي وصناعي" },
+                { name: "الإسكندرية", x: 5, y: 95, info: "تلوث بحري وصناعي" }
+            ];
+            
+            pollutionPoints.forEach(point => {
+                const pointEl = document.createElement('div');
+                pointEl.className = 'map-point';
+                pointEl.style.left = `${point.x}%`;
+                pointEl.style.top = `${point.y}%`;
+                pointEl.style.background = 'linear-gradient(135deg, var(--danger), var(--accent))';
+                pointEl.title = point.name;
+                
+                pointEl.onclick = () => {
+                    showInfo(`<strong>${point.name}:</strong><br>${point.info}<br><small>نسبة التلوث: ${Math.floor(Math.random() * 40) + 60}%</small>`);
+                };
+                
+                mapContainer.appendChild(pointEl);
+            });
+        }
+
+        // Keyboard navigation
+        document.addEventListener('keydown', (e) => {
+            if (e.key === 'ArrowRight' || e.key === 'PageUp') {
+                prevSlide();
+            } else if (e.key === 'ArrowLeft' || e.key === 'PageDown') {
+                nextSlide();
+            } else if (e.key === 'Home') {
+                goToSlide(1);
+            } else if (e.key === 'End') {
+                goToSlide(totalSlides);
+            } else if (e.key === ' ') {
+                toggleAutoPlay();
+            }
+        });
+
+        // Touch swipe navigation
+        let touchStartX = 0;
+        let touchStartY = 0;
+
+        document.addEventListener('touchstart', (e) => {
+            touchStartX = e.touches[0].clientX;
+            touchStartY = e.touches[0].clientY;
+        });
+
+        document.addEventListener('touchend', (e) => {
+            if (!touchStartX) return;
+            
+            const touchEndX = e.changedTouches[0].clientX;
+            const touchEndY = e.changedTouches[0].clientY;
+            
+            const diffX = touchStartX - touchEndX;
+            const diffY = touchStartY - touchEndY;
+            
+            // Only consider horizontal swipes
+            if (Math.abs(diffX) > Math.abs(diffY)) {
+                if (diffX > 50) {
+                    nextSlide(); // Swipe left to go next
+                } else if (diffX < -50) {
+                    prevSlide(); // Swipe right to go previous
+                }
+            }
+            
+            touchStartX = 0;
+        });
+
+        // Mouse wheel navigation
+        document.addEventListener('wheel', (e) => {
+            if (e.deltaY > 0) {
+                nextSlide();
+            } else if (e.deltaY < 0) {
+                prevSlide();
+            }
+        });
+
+        // Initialize everything
+        function init() {
+            createParticles();
+            createWaterDrops();
+            createMarineLife();
+            updateNavigation();
+            updateProgress();
+            startAutoPlay();
+            showSlideInfo(1);
+            
+            // Add CSS for entrance animations
+            const style = document.createElement('style');
+            style.textContent = `
+                @keyframes slideIn {
+                    from {
+                        opacity: 0;
+                        transform: translateY(50px);
+                    }
+                    to {
+                        opacity: 1;
+                        transform: translateY(0);
+                    }
+                }
+            `;
+            document.head.appendChild(style);
+        }
+
+        // Start when DOM is loaded
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', init);
+        } else {
+            init();
+        }
+    </script>
+</body>
+</html>
